@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DiffLoop @ CVPR 2027 | Diffusion Models in the Loop</title>
+  <meta name="description" content="DiffLoop: a CVPR 2027 workshop on diffusion models inside the loop of world models and agents, focused on efficiency, memory, and grounding.">
+  <meta property="og:title" content="DiffLoop @ CVPR 2027: Diffusion Models in the Loop">
+  <meta property="og:description" content="Efficiency, Memory, and Grounding for World Models and Agents. Workshop at CVPR 2027, Seattle.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://diffloop-cvpr.github.io/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <script>
+    // pick day or night before the page draws: saved choice first, else the device setting
+    (function () {
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">DiffLoop Workshop</a>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#overview">About</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#call">Call for Papers</a>
+      <a href="#dates">Important Dates</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#committee">Program Committee</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Night mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ======================= Banner ======================= -->
+<header class="banner" id="top">
+  <div class="banner-inner">
+    <div>
+      <span class="kicker">The First DiffLoop Workshop at CVPR 2027</span>
+      <h1>Diffusion Models in the Loop <span class="acr">(DiffLoop)</span></h1>
+      <p class="subtitle">Efficiency, Memory, and Grounding for World Models and Agents</p>
+      <div class="facts">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>June 20 or 21, 2027</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Seattle, Washington</span>
+      </div>
+    </div>
+
+    <!-- The agent loop: perceive, predict, act, feedback -->
+    <svg class="loop-art" viewBox="0 0 360 360" role="img" aria-label="Diagram of the loop a diffusion model runs inside: perceive, predict, act, feedback">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#DEEAF3"/>
+        </marker>
+      </defs>
+      <circle cx="180" cy="180" r="118" fill="none" stroke="rgba(222,234,243,0.22)" stroke-width="22"/>
+      <path d="M 239.2 77.9 A 118 118 0 0 1 293.8 148.9" fill="none" stroke="#DEEAF3" stroke-width="3" marker-end="url(#arr)"/>
+      <path d="M 295.3 205.1 A 118 118 0 0 1 233.0 285.4" fill="none" stroke="#DEEAF3" stroke-width="3" marker-end="url(#arr)"/>
+      <path d="M 132.9 288.2 A 118 118 0 0 1 66.2 211.1" fill="none" stroke="#DEEAF3" stroke-width="3" marker-end="url(#arr)"/>
+      <path d="M 64.7 154.9 A 118 118 0 0 1 115.0 81.5" fill="none" stroke="#DEEAF3" stroke-width="3" marker-end="url(#arr)"/>
+      <g font-family="Lato, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="128" y="44" width="104" height="36" rx="18" fill="#2B5C88" stroke="#DEEAF3" stroke-width="1.5"/>
+        <text x="180" y="67">Perceive</text>
+        <rect x="258" y="162" width="96" height="36" rx="18" fill="#2B5C88" stroke="#DEEAF3" stroke-width="1.5"/>
+        <text x="306" y="185">Predict</text>
+        <rect x="140" y="280" width="80" height="36" rx="18" fill="#2B5C88" stroke="#DEEAF3" stroke-width="1.5"/>
+        <text x="180" y="303">Act</text>
+        <rect x="6" y="162" width="108" height="36" rx="18" fill="#2B5C88" stroke="#DEEAF3" stroke-width="1.5"/>
+        <text x="60" y="185">Feedback</text>
+      </g>
+      <circle cx="180" cy="180" r="46" fill="#F0DA1F" stroke="#8a7a0c" stroke-width="2"/>
+      <text x="180" y="176" font-family="Lato, sans-serif" font-size="13.5" font-weight="900" fill="#1F3D5E" text-anchor="middle">Diffusion</text>
+      <text x="180" y="193" font-family="Lato, sans-serif" font-size="13.5" font-weight="900" fill="#1F3D5E" text-anchor="middle">model</text>
+    </svg>
+  </div>
+</header>
+
+<div class="page">
+<main>
+
+  <!-- ======================= Overview ======================= -->
+  <section id="overview">
+    <h2>About the Workshop</h2>
+    <p>Diffusion models are moving beyond content generation to become integral components of autonomous agents. They generate the worlds in which agents interact, predict the possible futures that guide planning, and produce the actions that agents execute. As these models enter the <span class="nohy">perception–<wbr>prediction–<wbr>action–<wbr>feedback</span> loop, their ability to operate reliably under real-world constraints becomes critical.</p>
+    <p>The first <strong>Diffusion Models in the Loop (DiffLoop)</strong> workshop at CVPR 2027 brings together researchers from generative modeling, computer vision, robotics, autonomous driving, and reinforcement learning to explore a central question:</p>
+    <p class="callout"><strong>Can diffusion models predict fast enough, remember long enough, and stay grounded enough for an agent to act on them?</strong></p>
+    <p>The workshop is organized around three interconnected research challenges:</p>
+    <div class="challenges">
+      <div class="challenge">
+        <span class="lbl">Fast enough</span>
+        <h4>Efficiency and Real-Time Inference</h4>
+        <p>How can diffusion models meet the computational and latency constraints of real-time decision-making while preserving generation and action quality?</p>
+      </div>
+      <div class="challenge">
+        <span class="lbl">Long enough</span>
+        <h4>Memory and Long-Horizon Consistency</h4>
+        <p>How can world models and policies retain, update, and retrieve relevant information over extended interactions with evolving environments?</p>
+      </div>
+      <div class="challenge">
+        <span class="lbl">Grounded enough</span>
+        <h4>Physical and Causal Grounding</h4>
+        <p>How can diffusion models capture physical dynamics and faithfully predict the consequences of an agent's actions, including failures?</p>
+      </div>
+    </div>
+    <p>Across these themes, DiffLoop emphasizes <strong>closed-loop evaluation</strong>, examining how advances in generative modeling translate into measurable improvements in agent behavior, task success, and reliability. Through invited talks, contributed papers, poster sessions, and a panel discussion, the workshop aims to foster cross-disciplinary collaboration and shape the next generation of diffusion-based world models and agents.</p>
+  </section>
+
+  <!-- ======================= Speakers ======================= -->
+  <section id="speakers">
+    <h2>Invited Speakers</h2>
+    <div class="speakers">
+      <div class="spk">
+        <a class="ph" href="https://yilundu.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/du.jpg" alt="Yilun Du" loading="lazy"></a>
+        <div><a class="nm" href="https://yilundu.github.io/" target="_blank" rel="noopener">Yilun Du</a><span class="af">Harvard University</span><p>Yilun is an Assistant Professor at Harvard and an Institute Investigator at the Kempner Institute. Yilun works on generative models for embodied decision making, including video generation as a robot policy and composable models for planning.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://ai.stanford.edu/~cbfinn/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/finn.jpg" alt="Chelsea Finn" loading="lazy"></a>
+        <div><a class="nm" href="https://ai.stanford.edu/~cbfinn/" target="_blank" rel="noopener">Chelsea Finn</a><span class="af">Stanford University &amp; Physical Intelligence</span><p>Chelsea is an Assistant Professor of Computer Science and Electrical Engineering at Stanford and a co-founder of Physical Intelligence. Chelsea's work includes controllable world models that evaluate and improve generalist robot policies.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://www.cs.cmu.edu/~katef/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/fragkiadaki.jpg" alt="Katerina Fragkiadaki" loading="lazy"></a>
+        <div><a class="nm" href="https://www.cs.cmu.edu/~katef/" target="_blank" rel="noopener">Katerina Fragkiadaki</a><span class="af">Carnegie Mellon University</span><p>Katerina is the JPMorgan Chase Associate Professor in the Machine Learning Department at CMU. Katerina's research builds agents that acquire world models through interaction, including diffusion policies that act on 3D scene representations.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://zgojcic.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/gojcic.jpg" alt="Zan Gojcic" loading="lazy"></a>
+        <div><a class="nm" href="https://zgojcic.github.io/" target="_blank" rel="noopener">Zan Gojcic</a><span class="af">Veeda AI</span><p>Zan is a co-founder and the CTO of Veeda AI and previously a Director of Research at NVIDIA. Zan builds simulators where autonomous agents are trained and evaluated in closed loop, including a real-time generative driving world model.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://jparkerholder.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/parkerholder.jpg" alt="Jack Parker-Holder" loading="lazy"></a>
+        <div><a class="nm" href="https://jparkerholder.github.io/" target="_blank" rel="noopener">Jack Parker-Holder</a><span class="af">University College London</span><p>Jack's research treats world models as environments for training generalist agents. Jack led the Genie series of world models, whose Genie 3 generates interactive worlds in real time and keeps them consistent for minutes.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://shurans.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/song.jpg" alt="Shuran Song" loading="lazy"></a>
+        <div><a class="nm" href="https://shurans.github.io/" target="_blank" rel="noopener">Shuran Song</a><span class="af">Stanford University</span><p>Shuran is an Associate Professor of Electrical Engineering at Stanford University. Shuran's research helped establish diffusion policies for robot manipulation and studies what a policy should remember over long-horizon tasks.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://stanford.edu/~gordonwz/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/wetzstein.jpg" alt="Gordon Wetzstein" loading="lazy"></a>
+        <div><a class="nm" href="https://stanford.edu/~gordonwz/" target="_blank" rel="noopener">Gordon Wetzstein</a><span class="af">Stanford University</span><p>Gordon is an Associate Professor of Electrical Engineering at Stanford. Gordon's research spans neural rendering and generative world models, including long-context video world models that retain memory over long rollouts.</p></div>
+      </div>
+      <div class="spk">
+        <a class="ph" href="https://sherryy.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/yang.jpg" alt="Sherry Yang" loading="lazy"></a>
+        <div><a class="nm" href="https://sherryy.github.io/" target="_blank" rel="noopener">Sherry Yang</a><span class="af">NYU Courant &amp; Google DeepMind</span><p>Sherry is an Assistant Professor of Computer Science at NYU Courant and a Staff Research Scientist at Google DeepMind. Sherry works on generative models for decision making, including learning interactive real-world simulators from video.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Schedule ======================= -->
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <div class="infobox">
+      <span><strong>Date:</strong> June 20 or 21, 2027 (assigned by CVPR)</span>
+      <span><strong>Time:</strong> 8:30 AM – 4:55 PM, Pacific Time</span>
+      <span><strong>Room:</strong> To be announced</span>
+      <span><strong>Posters:</strong> To be announced</span>
+    </div>
+    <div class="sched-grid">
+      <div class="sched-col">
+        <h3>Morning</h3>
+        <table class="sched-table">
+          <tr><td class="tm">8:30 – 8:40</td><td>Opening Remarks</td></tr>
+          <tr><td class="tm">8:40 – 9:10</td><td>Invited Talk: <strong>Jack Parker-Holder</strong></td></tr>
+          <tr><td class="tm">9:10 – 9:40</td><td>Invited Talk: <strong>Yilun Du</strong></td></tr>
+          <tr class="hl"><td class="tm">9:40 – 10:30</td><td>Poster Session I + Coffee Break</td></tr>
+          <tr><td class="tm">10:30 – 11:00</td><td>Invited Talk: <strong>Gordon Wetzstein</strong></td></tr>
+          <tr><td class="tm">11:00 – 11:30</td><td>Invited Talk: <strong>Zan Gojcic</strong></td></tr>
+          <tr class="hl"><td class="tm">11:30 – 11:50</td><td>Contributed Oral Talks (2 × 10 min)</td></tr>
+          <tr class="brk"><td class="tm">11:50 – 12:50</td><td>Lunch Break</td></tr>
+        </table>
+      </div>
+      <div class="sched-col">
+        <h3>Afternoon</h3>
+        <table class="sched-table">
+          <tr><td class="tm">12:50 – 1:20</td><td>Invited Talk: <strong>Shuran Song</strong></td></tr>
+          <tr><td class="tm">1:20 – 1:50</td><td>Invited Talk: <strong>Sherry Yang</strong></td></tr>
+          <tr class="hl"><td class="tm">1:50 – 2:40</td><td>Poster Session II + Coffee Break</td></tr>
+          <tr><td class="tm">2:40 – 3:10</td><td>Invited Talk: <strong>Katerina Fragkiadaki</strong></td></tr>
+          <tr><td class="tm">3:10 – 3:40</td><td>Invited Talk: <strong>Chelsea Finn</strong></td></tr>
+          <tr class="hl"><td class="tm">3:40 – 4:00</td><td>Contributed Oral Talks (2 × 10 min)</td></tr>
+          <tr><td class="tm">4:00 – 4:45</td><td>Panel Discussion: <strong>Panelists to be announced</strong></td></tr>
+          <tr><td class="tm">4:45 – 4:55</td><td>Closing Remarks + Best Student Paper Award</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Call for papers ======================= -->
+  <section id="call">
+    <h2>Call for Papers</h2>
+    <p>We invite submissions to DiffLoop at CVPR 2027 that advance the understanding, design, and evaluation of diffusion models operating within the <span class="nohy">perception–<wbr>prediction–<wbr>action–<wbr>feedback</span> loop. We welcome theoretical, methodological, empirical, and systems contributions spanning generative modeling, world models, embodied AI, robotics, autonomous driving, and reinforcement learning.</p>
+    <p>We broadly consider diffusion models and related generative frameworks, including flow matching and consistency models. We particularly encourage submissions that investigate how advances in generative modeling translate into improved decision-making and agent performance in closed-loop settings.</p>
+
+    <h3>Topics of Interest</h3>
+    <p>We welcome contributions on topics including, but not limited to, the following areas.</p>
+    <div class="topics">
+      <div class="topic">
+        <h4>Efficiency and Real-Time Inference</h4>
+        <ul class="dash">
+          <li>Few-step and one-step generation, distillation, and accelerated sampling</li>
+          <li>Adaptive inference and dynamic computational resource allocation</li>
+          <li>Streaming generation, caching, and asynchronous execution</li>
+          <li>Efficient architectures and hardware-aware deployment</li>
+          <li>Real-time planning and control with generative models</li>
+        </ul>
+      </div>
+      <div class="topic">
+        <h4>Memory and Long-Horizon Consistency</h4>
+        <ul class="dash">
+          <li>Memory-augmented world models and diffusion policies</li>
+          <li>Long-horizon generation and temporal consistency</li>
+          <li>Spatial, geometric, and object-centric memory representations</li>
+          <li>Memory compression, retrieval, and selective recall</li>
+          <li>Error accumulation and recovery in autoregressive generation</li>
+        </ul>
+      </div>
+      <div class="topic">
+        <h4>Physical and Causal Grounding</h4>
+        <ul class="dash">
+          <li>Physics-aware generative modeling and physical reasoning</li>
+          <li>Action-conditioned generation and causal dynamics</li>
+          <li>Counterfactual reasoning and interventional prediction</li>
+          <li>Uncertainty quantification and failure prediction</li>
+          <li>Generalization and adaptation to changing environments</li>
+        </ul>
+      </div>
+      <div class="topic">
+        <h4>World Models, Agents, and Closed-Loop Evaluation</h4>
+        <ul class="dash">
+          <li>Diffusion-based world models, policies, and world-action models</li>
+          <li>Generative modeling for planning and reinforcement learning</li>
+          <li>Interactive simulation and synthetic environments</li>
+          <li>Applications in robotics, autonomous driving, and navigation</li>
+          <li>Closed-loop benchmarks, evaluation protocols, and safety testing</li>
+          <li>Trade-offs between efficiency, memory, and physical fidelity</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Submission Tracks</h3>
+    <div class="tracks">
+      <div class="track">
+        <h4>Full papers <span class="tag arch">Archival</span></h4>
+        <p>Up to 8 pages excluding references, in the CVPR 2027 format. Accepted papers appear in the CVPR 2027 Workshops proceedings and count as prior publications under CVPR's dual-submission policy.</p>
+      </div>
+      <div class="track">
+        <h4>Extended abstracts <span class="tag non">Non-archival</span></h4>
+        <p>Up to 4 pages including references, for late-breaking results, work in progress, negative results, and position papers. They may later be submitted elsewhere.</p>
+      </div>
+    </div>
+
+    <h3>Submission Guidelines</h3>
+    <p>All submissions must be anonymized and submitted through OpenReview. Each submission will receive at least three independent reviews under a double-blind review process.</p>
+    <p>All accepted contributions will be presented during the workshop's poster sessions. Four outstanding submissions will additionally be selected for oral presentations.</p>
+    <p>We particularly encourage submissions from students and early-career researchers. The workshop will also feature a <strong>Best Student Paper Award</strong>.</p>
+    <div class="callout"><strong>Submission Portal:</strong> Coming soon.</div>
+  </section>
+
+  <!-- ======================= Important dates ======================= -->
+  <section id="dates">
+    <h2>Important Dates</h2>
+    <!-- When a deadline moves, keep the old date struck through: <s>Mar 5</s> <b>Mar 12</b> -->
+    <table class="dates">
+      <tr><td>Jan 8, 2027</td><td>Call for papers opens</td></tr>
+      <tr class="key"><td>Mar 5, 2027</td><td>Full-paper submission deadline</td></tr>
+      <tr><td>Mar 24, 2027</td><td>Full-paper notification</td></tr>
+      <tr class="key"><td>Apr 9, 2027</td><td>Extended-abstract submission deadline</td></tr>
+      <tr><td>Apr 16, 2027</td><td>Camera-ready deadline for full papers</td></tr>
+      <tr><td>May 1, 2027</td><td>Extended-abstract notification</td></tr>
+      <tr class="key"><td>Jun 20 or 21</td><td>Workshop at CVPR 2027, Seattle</td></tr>
+    </table>
+    <p class="note center">All deadlines are 11:59 PM Anywhere on Earth (AoE).</p>
+  </section>
+
+  <!-- ======================= Organizers ======================= -->
+  <section id="organizers">
+    <h2>Organizers</h2>
+    <div class="people">
+      <div class="person"><a class="ph" href="https://sites.google.com/view/elahe-arani" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/arani.jpg" alt="Elahe Arani" loading="lazy"></a><a class="nm" href="https://sites.google.com/view/elahe-arani" target="_blank" rel="noopener">Elahe Arani</a><span class="af">Wayve &amp; TU Eindhoven</span></div>
+      <div class="person"><a class="ph" href="https://sites.google.com/view/wei-lun-harry-chao" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/chao.jpg" alt="Wei-Lun (Harry) Chao" loading="lazy"></a><a class="nm" href="https://sites.google.com/view/wei-lun-harry-chao" target="_blank" rel="noopener">Wei-Lun (Harry) Chao</a><span class="af">Boston University</span></div>
+      <div class="person"><a class="ph" href="https://irmakguzey.github.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/guzey.jpg" alt="Irmak Guzey" loading="lazy"></a><a class="nm" href="https://irmakguzey.github.io" target="_blank" rel="noopener">Irmak Guzey</a><span class="af">New York University</span></div>
+      <div class="person"><a class="ph" href="https://nicklashansen.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/hansen.jpg" alt="Nicklas Hansen" loading="lazy"></a><a class="nm" href="https://nicklashansen.com" target="_blank" rel="noopener">Nicklas Hansen</a><span class="af">New York University</span></div>
+      <div class="person"><a class="ph" href="https://importamir.github.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/javadi.jpg" alt="Amirhosein Javadi" loading="lazy"></a><a class="nm" href="https://importamir.github.io" target="_blank" rel="noopener">Amirhosein Javadi</a><span class="af">UC San Diego</span></div>
+      <div class="person"><a class="ph" href="https://7amin.github.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/karimi.jpg" alt="Amin Karimi Monsefi" loading="lazy"></a><a class="nm" href="https://7amin.github.io" target="_blank" rel="noopener">Amin Karimi Monsefi</a><span class="af">Apple</span></div>
+      <div class="person"><a class="ph" href="https://mridulk97.github.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/khurana.jpg" alt="Mridul Khurana" loading="lazy"></a><a class="nm" href="https://mridulk97.github.io" target="_blank" rel="noopener">Mridul Khurana</a><span class="af">Virginia Tech</span></div>
+      <div class="person"><a class="ph" href="https://czhang0528.github.io" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/people/zhang.jpg" alt="Cheng Zhang" loading="lazy"></a><a class="nm" href="https://czhang0528.github.io" target="_blank" rel="noopener">Cheng Zhang</a><span class="af">Texas A&amp;M University</span></div>
+    </div>
+  </section>
+
+  <!-- ======================= Program committee ======================= -->
+  <section id="committee">
+    <h2>Program Committee</h2>
+    <p>We are recruiting reviewers for DiffLoop. If you are a Ph.D. student or above working on diffusion models, world models, robot learning, or autonomous driving, please <a href="https://forms.gle/r8vLyo9hCQjZ5zjw5"><strong>sign up here</strong></a>. Each reviewer handles up to three papers, reviewed on OpenReview in March 2027.</p>
+  </section>
+
+  <!-- ======================= Contact ======================= -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>For questions about the workshop or submissions, email the organizers at <a href="mailto:diffloop.cvpr@gmail.com"><strong>diffloop.cvpr@gmail.com</strong></a>.</p>
+  </section>
+
+</main>
+
+</div>
+
+<footer>
+  DiffLoop: Diffusion Models in the Loop, a workshop at CVPR 2027 in Seattle.<br>
+  Page structure inspired by the <a href="https://embodied-ai.org">Embodied AI Workshop</a> website.
+</footer>
+
+<script>
+  // phone/tablet menu button
+  const btn = document.querySelector('.menu-toggle'), links = document.getElementById('nav-links');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu');
+  }));
+  // highlight the section currently on screen
+  const navA = [...links.querySelectorAll('a')], secs = navA.map(a => document.querySelector(a.getAttribute('href')));
+  function spy() {
+    let cur = 0;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 120) cur = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    navA.forEach((a, i) => a.classList.toggle('active', i === cur && scrollY > 200));
+  }
+  addEventListener('scroll', spy, { passive: true }); spy();
+  // day / night button
+  const tbtn = document.querySelector('.theme-toggle');
+  function setLabel() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    tbtn.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
+    tbtn.title = dark ? 'Day mode' : 'Night mode';
+  }
+  tbtn.addEventListener('click', () => {
+    const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    setLabel();
+  });
+  setLabel();
+</script>
+</body>
+</html>

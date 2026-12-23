@@ -1,6 +1,5 @@
 /* DiffLoop @ CVPR 2027
-   Page structure follows the Embodied AI Workshop site (embodied-ai.org):
-   banner, one reading column, section links in a fixed top bar,
+   Banner, one reading column, section links in a fixed top bar,
    compact dates and speaker cards. */
 
 :root {
@@ -126,7 +125,7 @@ section p.center, .person p { text-align: center; }
 .challenge p { text-align: left; }
 h3 { font-size: 20px; margin: 22px 0 8px; color: var(--heading); font-weight: 700; }
 
-/* Dash lists, as on the Embodied AI site */
+/* Dash lists */
 ul.dash { list-style: none; padding: 0; margin: 0 0 16px; }
 ul.dash > li { position: relative; padding-left: 26px; margin-bottom: 7px; }
 ul.dash > li::before { content: ""; position: absolute; left: 4px; top: 0.85em; width: 11px; height: 2px; background: var(--faint); }
